@@ -809,7 +809,7 @@ app.post('/api/auth/login', async (req, res) => {
     res.json({ token: issueToken(account), account: publicAccount(account) })
   } catch (error) {
     console.error(error)
-    res.status(500).json({ message: 'Најавата не успеа. Проверете дали MongoDB е активен.' })
+    res.status(500).json({ message: 'Најавата не успеа. Проверете ја Supabase PostgreSQL врската.' })
   }
 })
 app.get('/api/auth/me', async (req, res) => {

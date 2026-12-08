@@ -31,6 +31,7 @@
 .logout-button { order: 3; flex: 0 0 auto; flex-wrap: nowrap; white-space: nowrap; min-width: max-content; padding: 10px 13px; border: 1px solid rgb(194 217 190 / 13%); border-radius: 999px; background: rgb(255 255 255 / 3%); transition: 180ms ease; }
 .logout-button svg { flex: 0 0 auto; }
 .logout-button:hover { color: #f3f8ee; border-color: rgb(194 217 190 / 28%); background: rgb(255 255 255 / 8%); }
+.header-lang-toggle { order: 3; }
 .app-tabs { order: 2; padding: 5px; gap: 3px; border: 1px solid rgb(194 217 190 / 12%); border-radius: 999px; background: rgb(4 13 8 / 58%); }
 .app-tabs button { min-height: 40px; padding: 0 15px; border-radius: 999px; white-space: nowrap; transition: 180ms ease; }
 .app-tabs button[class*="bg-emerald-500"] { color: #19351e; background: linear-gradient(130deg, #bce1a7, #8bd09a); box-shadow: 0 4px 16px rgb(118 178 113 / 17%); }
@@ -141,6 +142,7 @@
 @media (max-width: 850px) {
   .header-inner { min-height: 0; flex-wrap: wrap; justify-content: center; padding-top: 13px; padding-bottom: 13px; }
   .brand-lockup { flex: 1; }
+  .header-lang-toggle { order: 2; }
   .logout-button { order: 2; }
   .wallet-controls { order: 3; width: 100%; max-width: none; justify-content: flex-start; }
   .wallet-error, .contract-status { text-align: left; }

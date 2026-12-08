@@ -103,6 +103,22 @@ html { background: #0a0b11; }
 .choice-row { border-color: rgb(255 255 255 / 10%); border-radius: 13px; background: rgb(7 8 13 / 40%); color: #c9cad2; }
 .choice-row:focus-within { border-color: rgb(196 243 107 / 48%); }
 .choice-row input { accent-color: #c4f36b; }
+.auth-lang-row { display: flex; justify-content: flex-end; margin-bottom: -6px; }
+.lang-toggle {
+  display: inline-flex; align-items: center; gap: 2px; padding: 3px;
+  border: 1px solid rgb(255 255 255 / 12%); border-radius: 999px;
+  background: rgb(7 8 13 / 58%); flex: 0 0 auto;
+}
+.lang-toggle-btn {
+  padding: 5px 10px; border: 0; border-radius: 999px; background: transparent;
+  color: #a9adba; font-size: 11px; font-weight: 750; letter-spacing: .04em;
+  cursor: pointer; transition: 160ms ease; line-height: 1.2;
+}
+.lang-toggle-btn:hover { color: #f4f5f7; }
+.lang-toggle-btn.active {
+  color: #171a10; background: linear-gradient(135deg, #d6ff8b, #a9e45d);
+  box-shadow: 0 2px 10px rgb(172 221 91 / 20%);
+}
 
 @keyframes auth-enter { from { opacity: 0; transform: translateY(16px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
 @keyframes auth-orbit { from { transform: translate3d(0, 0, 0) rotate(-8deg); } to { transform: translate3d(22px, -18px, 0) rotate(8deg); } }
