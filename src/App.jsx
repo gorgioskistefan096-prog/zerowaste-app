@@ -404,6 +404,9 @@ export default function App() {
       const data = await response.json();
       if (!response.ok) throw new Error(data.message || t.adminDecisionSaveError);
       setAdminOffers((current) => current.filter((item) => item.chainOfferId !== offer.chainOfferId));
+      if (data.offer) {
+        setAdminAllOffers((current) => current.map((item) => item.chainOfferId === offer.chainOfferId ? { ...item, ...data.offer } : item));
+      }
       if (decision === 'approve') await loadOffers();
     } catch (error) { setAdminOffersError(error.message || t.adminDecisionSaveError); }
     finally { setAdminReviewingOffer(''); }
@@ -933,7 +936,10 @@ export default function App() {
                   <span className={`reservation-state ${offer.status === 'active' ? 'reservation-state-complete' : 'reservation-state-active'}`}>{offer.status === 'pending' ? t.statusPending : offer.status === 'active' ? t.statusPublished : offer.status === 'soldout' ? t.badgeSoldOut : offer.status === 'closed' ? t.statusRemoved : offer.status === 'rejected' ? t.statusRejected : offer.status.toUpperCase()}</span>
                   <h3>{offer.title}</h3><p>{offer.business} · {offer.businessEmail} · {offer.priceMkd || offer.price} {t.currency}</p>
                 </div>
-                {offer.status !== 'closed' && <button type="button" className="reservation-complete-button" disabled={adminReviewingOffer === offer.chainOfferId} onClick={() => handleAdminDeleteOffer(offer)}>{adminReviewingOffer === offer.chainOfferId ? t.removingShort : t.removeOfferBtn}</button>}
+                <div className="flex flex-wrap gap-2">
+                  {!['active', 'soldout'].includes(offer.status) && <button type="button" className="reservation-complete-button admin-offer-approve" disabled={adminReviewingOffer === offer.chainOfferId} onClick={() => handleAdminOfferDecision(offer, 'approve')}>{adminReviewingOffer === offer.chainOfferId ? t.savingShort : t.allowOfferBtn}</button>}
+                  {offer.status !== 'closed' && <button type="button" className="reservation-complete-button admin-offer-reject" disabled={adminReviewingOffer === offer.chainOfferId} onClick={() => handleAdminDeleteOffer(offer)}>{adminReviewingOffer === offer.chainOfferId ? t.removingShort : t.removeOfferBtn}</button>}
+                </div>
               </article>)}
             </div>
           </section>

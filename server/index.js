@@ -477,13 +477,14 @@ app.get('/api/admin/subscriptions', authenticate, requireAdmin, async (_req, res
 
 app.post('/api/admin/offers/:offerId/approve', authenticate, requireAdmin, async (req, res) => {
   try {
-    const offer = await Offer.findOne({ chainOfferId: req.params.offerId, status: 'pending' })
-    if (!offer) return res.status(404).json({ message: 'Понудата не е пронајдена или веќе е прегледана.' })
+    const offer = await Offer.findOne({ chainOfferId: req.params.offerId, status: { $in: ['pending', 'rejected', 'closed'] } })
+    if (!offer) return res.status(404).json({ message: 'Понудата не е пронајдена или веќе е активна.' })
+    if (!hasAuthenticOfferDetails(offer)) return res.status(409).json({ message: 'Деталите на понудата не се совпаѓаат со потписот.' })
     if (offer.pickupDeadline <= new Date() || offer.subscriptionExpiresAt <= new Date()) return res.status(409).json({ message: 'Рокот на понудата или членарината е истечен.' })
     const marketplace = new Contract(offer.contractAddress, MARKETPLACE_ABI, fujiProvider)
     const expiresAt = await marketplace.subscriptionExpiry(offer.merchantWallet)
     if (expiresAt <= BigInt(Math.floor(Date.now() / 1000))) return res.status(409).json({ message: 'Членарината на бизнисот е истечена.' })
-    offer.status = 'active'
+    offer.status = offer.availableUnits > 0 ? 'active' : 'soldout'
     offer.adminReviewedAt = new Date()
     offer.adminReviewedBy = req.account.email
     offer.adminDecisionReason = ''
